@@ -8,11 +8,10 @@ import uvicorn
 from pymongo import MongoClient
 
 MODEL_PATH = Path(__file__).resolve().parents[2] / "model.pkl"
-MONGO_HOST = os.getenv("MONGO_HOST", "localhost")
-MONGO_PORT = int(os.getenv("MONGO_PORT", "27017"))
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
 
 app = fa.FastAPI()
-mongo_client = MongoClient(MONGO_HOST, MONGO_PORT)
+mongo_client = MongoClient(MONGO_URI)
 db = mongo_client["squirrel_db"]
 collection = db["squirrel_collection"]
 
