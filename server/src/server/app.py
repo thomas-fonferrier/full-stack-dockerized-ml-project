@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import fastapi as fa
@@ -7,9 +8,11 @@ import uvicorn
 from pymongo import MongoClient
 
 MODEL_PATH = Path(__file__).resolve().parents[2] / "model.pkl"
+MONGO_HOST = os.getenv("MONGO_HOST", "localhost")
+MONGO_PORT = int(os.getenv("MONGO_PORT", "27017"))
 
 app = fa.FastAPI()
-mongo_client = MongoClient("mongo", 27017)
+mongo_client = MongoClient(MONGO_HOST, MONGO_PORT)
 db = mongo_client["squirrel_db"]
 collection = db["squirrel_collection"]
 
@@ -61,4 +64,4 @@ def new_squirrel(squirrel: dict):
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=int(os.getenv("PORT", "8000")))

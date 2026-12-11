@@ -9,4 +9,5 @@ COPY src/ /app/src/
 COPY data/ /app/data/
 RUN uv sync --locked
 
-CMD ["uv", "run", "streamlit", "run", "src/client/app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+ENV PORT=8501
+CMD ["sh", "-c", "uv run streamlit run src/client/app.py --server.address 0.0.0.0 --server.port ${PORT}"]
